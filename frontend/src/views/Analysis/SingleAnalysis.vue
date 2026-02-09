@@ -1879,29 +1879,52 @@ const updateAnalysisSteps = (status: any) => {
 // 初始化模型设置
 const initializeModelSettings = async () => {
   try {
-    // 获取默认模型
-    const defaultModels = await configApi.getDefaultModels()
-    modelSettings.value.quickAnalysisModel = defaultModels.quick_analysis_model
-    modelSettings.value.deepAnalysisModel = defaultModels.deep_analysis_model
+    // 并行获取默认模型与模型配置
+    const [defaultModelsRes, llmConfigsRes] = await Promise.all([
+      configApi.getDefaultModels(),
+      configApi.getLLMConfigs()
+    ])
 
-    // 获取所有可用的模型列表
-    const llmConfigs = await configApi.getLLMConfigs()
-    availableModels.value = llmConfigs.filter((config: any) => config.enabled)
+    const defaultModels = (defaultModelsRes && (defaultModelsRes.data || defaultModelsRes)) || {}
+    const llmConfigs = (llmConfigsRes && (llmConfigsRes.data || llmConfigsRes)) || []
+
+    // 只保留 enabled 的模型
+    availableModels.value = Array.isArray(llmConfigs) ? llmConfigs.filter((config: any) => config.enabled) : []
+
+    // 辅助：按优先级选择默认模型
+    const pickDefault = (preferred?: string, roleCheck?: (m: any) => boolean) => {
+      if (preferred) {
+        const found = availableModels.value.find((m: any) => m.model_name === preferred)
+        if (found) return found.model_name
+      }
+      if (roleCheck) {
+        const byRole = availableModels.value.find(roleCheck)
+        if (byRole) return byRole.model_name
+      }
+      return availableModels.value[0]?.model_name || (preferred || '')
+    }
+
+    const quickPreferred = defaultModels.quick_analysis_model || modelSettings.value.quickAnalysisModel
+    const deepPreferred = defaultModels.deep_analysis_model || modelSettings.value.deepAnalysisModel
+
+    modelSettings.value.quickAnalysisModel = pickDefault(quickPreferred, (m: any) => isQuickAnalysisRole(m.suitable_roles))
+    modelSettings.value.deepAnalysisModel = pickDefault(deepPreferred, (m: any) => isDeepAnalysisRole(m.suitable_roles))
 
     console.log('✅ 加载模型配置成功:', {
       quick: modelSettings.value.quickAnalysisModel,
       deep: modelSettings.value.deepAnalysisModel,
       available: availableModels.value.length
     })
-    console.log('🔍 可用模型详细信息:', availableModels.value.map(m => ({
-      model_name: m.model_name,
-      model_display_name: m.model_display_name,
-      provider: m.provider
-    })))
   } catch (error) {
     console.error('加载默认模型配置失败:', error)
-    modelSettings.value.quickAnalysisModel = 'qwen-turbo'
-    modelSettings.value.deepAnalysisModel = 'qwen-max'
+    // 回退到安全的默认值（若可用模型列表中存在则使用之）
+    if (availableModels.value.length > 0) {
+      modelSettings.value.quickAnalysisModel = availableModels.value[0].model_name
+      modelSettings.value.deepAnalysisModel = availableModels.value[0].model_name
+    } else {
+      modelSettings.value.quickAnalysisModel = 'qwen-turbo'
+      modelSettings.value.deepAnalysisModel = 'qwen-max'
+    }
   }
 }
 
