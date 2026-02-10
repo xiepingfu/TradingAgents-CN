@@ -356,6 +356,7 @@ def _get_default_provider_by_model(model_name: str) -> str:
 
         # DeepSeek
         'deepseek-chat': 'deepseek',
+        'deepseek-reasoner': 'deepseek',
         'deepseek-coder': 'deepseek',
 
         # 智谱AI

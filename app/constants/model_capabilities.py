@@ -193,7 +193,15 @@ DEFAULT_MODEL_CAPABILITIES: Dict[str, Dict[str, Any]] = {
         "performance_metrics": {"speed": 4, "cost": 5, "quality": 4},
         "description": "DeepSeek Chat，性价比高"
     },
-    
+    "deepseek-reasoner": {
+        "capability_level": 4,
+        "suitable_roles": [ModelRole.DEEP_ANALYSIS],
+        "features": [ModelFeature.REASONING, ModelFeature.LONG_CONTEXT, ModelFeature.COST_EFFECTIVE],
+        "recommended_depths": ["标准", "深度", "全面"],
+        "performance_metrics": {"speed": 2, "cost": 4, "quality": 5},
+        "description": "DeepSeek Reasoner (R1)，强推理能力"
+    },
+
     # ==================== 百度文心 (Qianfan) ====================
     "ernie-3.5": {
         "capability_level": 2,

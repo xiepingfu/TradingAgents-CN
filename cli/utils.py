@@ -188,6 +188,7 @@ def select_shallow_thinking_agent(provider) -> str:
         ],
         "deepseek v3": [
             ("DeepSeek Chat - 通用对话模型，适合股票投资分析", "deepseek-chat"),
+            ("DeepSeek Reasoner - 推理模型，适合深度分析", "deepseek-reasoner"),
         ],
         "🔧 自定义openai端点": [
             ("GPT-4o-mini - Fast and efficient for quick tasks", "gpt-4o-mini"),
@@ -286,6 +287,7 @@ def select_deep_thinking_agent(provider) -> str:
         ],
         "deepseek v3": [
             ("DeepSeek Chat - 通用对话模型，适合股票投资分析", "deepseek-chat"),
+            ("DeepSeek Reasoner - 推理模型，适合深度分析", "deepseek-reasoner"),
         ],
         "🔧 自定义openai端点": [
             ("GPT-4o - Standard model with solid capabilities", "gpt-4o"),

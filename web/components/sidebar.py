@@ -312,7 +312,7 @@ def render_sidebar():
             save_model_selection(st.session_state.llm_provider, st.session_state.model_category, llm_model)
 
         elif llm_provider == "deepseek":
-            deepseek_options = ["deepseek-chat"]
+            deepseek_options = ["deepseek-chat", "deepseek-reasoner"]
 
             # 获取当前选择的索引
             current_index = 0

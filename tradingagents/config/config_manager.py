@@ -244,6 +244,14 @@ class ConfigManager:
                     max_tokens=8000,
                     temperature=0.7,
                     enabled=False
+                ),
+                ModelConfig(
+                    provider="deepseek",
+                    model_name="deepseek-reasoner",
+                    api_key="",
+                    max_tokens=8000,
+                    temperature=0.7,
+                    enabled=False
                 )
             ]
             self.save_models(default_models)
@@ -258,6 +266,7 @@ class ConfigManager:
 
                 # DeepSeek定价 (人民币) - 2025年最新价格
                 PricingConfig("deepseek", "deepseek-chat", 0.0014, 0.0028, "CNY"),
+                PricingConfig("deepseek", "deepseek-reasoner", 0.004, 0.016, "CNY"),
                 PricingConfig("deepseek", "deepseek-coder", 0.0014, 0.0028, "CNY"),
 
                 # OpenAI定价 (美元)
