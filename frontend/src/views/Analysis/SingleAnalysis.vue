@@ -178,17 +178,29 @@
                     开始智能分析
                   </el-button>
 
-                  <el-button
-                    v-else-if="analysisStatus === 'running'"
-                    type="warning"
-                    size="large"
-                    disabled
-                    class="submit-btn large-analysis-btn"
-                    style="width: 280px; height: 56px; font-size: 18px; font-weight: 700; border-radius: 16px;"
-                  >
-                    <el-icon><Loading /></el-icon>
-                    分析进行中...
-                  </el-button>
+                  <div v-else-if="analysisStatus === 'running'" style="display: flex; gap: 12px;">
+                    <el-button
+                      type="warning"
+                      size="large"
+                      disabled
+                      class="submit-btn"
+                      style="width: 180px; height: 56px; font-size: 16px; font-weight: 700; border-radius: 16px;"
+                    >
+                      <el-icon><Loading /></el-icon>
+                      分析进行中...
+                    </el-button>
+
+                    <el-button
+                      type="primary"
+                      size="large"
+                      @click="restartAnalysis"
+                      class="submit-btn"
+                      style="width: 180px; height: 56px; font-size: 16px; font-weight: 700; border-radius: 16px;"
+                    >
+                      <el-icon><Plus /></el-icon>
+                      新建分析
+                    </el-button>
+                  </div>
 
                   <div v-else-if="analysisStatus === 'completed'" style="display: flex; gap: 12px;">
                     <el-button
@@ -704,6 +716,7 @@ import {
   Cpu,
   QuestionFilled,
   ArrowDown,
+  Plus,
 } from '@element-plus/icons-vue'
 import { analysisApi, type SingleAnalysisRequest } from '@/api/analysis'
 import { paperApi } from '@/api/paper'

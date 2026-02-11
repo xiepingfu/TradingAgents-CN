@@ -2539,6 +2539,14 @@ class ConfigService:
                         "currency": "CNY"
                     },
                     {
+                        "name": "deepseek-reasoner",
+                        "display_name": "DeepSeek Reasoner (R1) - 强推理",
+                        "input_price_per_1k": 0.004,
+                        "output_price_per_1k": 0.016,
+                        "context_length": 65536,
+                        "currency": "CNY"
+                    },
+                    {
                         "name": "deepseek-coder",
                         "display_name": "DeepSeek Coder - 代码专用",
                         "input_price_per_1k": 0.0001,
